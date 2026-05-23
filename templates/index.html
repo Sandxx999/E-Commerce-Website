@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}MyShop — Home{% endblock %}
+{% block content %}
+
+<h2 class="mb-4">🛍️ All Products</h2>
+
+{% if products %}
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for p in products %}
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <img src="{{ p.image_url }}" class="card-img-top"
+             style="height:200px;object-fit:cover"
+             onerror="this.src='https://via.placeholder.com/300x200'">
+        <div class="card-body">
+          <h5 class="card-title">{{ p.name }}</h5>
+          <p class="card-text text-muted small">{{ p.description }}</p>
+          <p class="fw-bold text-success fs-5">₹{{ p.price }}</p>
+          <p class="text-muted small">Stock: {{ p.stock }}</p>
+          <a href="/add-to-cart/{{ p.id }}"
+             class="btn btn-dark w-100">Add to Cart 🛒</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="text-center py-5">
+    <h4>No products yet!</h4>
+    <a href="/add-product" class="btn btn-success">Add First Product</a>
+  </div>
+{% endif %}
+
+{% endblock %}
